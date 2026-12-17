@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); font-family: var(--font-display), sans-serif; }
+    #proof-kicker { position: absolute; left: 200px; top: 190px; font-size: 30px; font-weight: 700; letter-spacing: 0.14em; color: var(--color-accent); }
+    #proof-head { position: absolute; left: 200px; top: 236px; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink); }
+    .proof-row { position: absolute; left: 200px; width: 1520px; }
+    #proof-row-a { top: 430px; }
+    #proof-row-b { top: 640px; }
+    .proof-label { font-size: 34px; font-weight: 400; color: var(--color-ink); margin-bottom: 16px; }
+    .proof-bar { position: relative; display: flex; align-items: center; gap: 36px; }
+    .proof-track { position: relative; width: 1080px; height: 72px; border-radius: 36px; background: var(--color-slot); overflow: hidden; }
+    .proof-fill { position: absolute; left: 0; top: 0; height: 72px; border-radius: 36px; }
+    #proof-fill-a { width: 1037px; background: var(--color-accent); }
+    #proof-fill-b { width: 443px; background: #a8a89f; }
+    .proof-num { font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    #proof-num-a { font-size: 130px; color: var(--color-accent); }
+    #proof-num-b { font-size: 84px; color: var(--color-muted); }
+    #proof-note { position: absolute; left: 200px; top: 880px; font-size: 28px; color: var(--color-muted); }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <p id="proof-kicker">THE CHAT, MEASURED</p>
+    <h2 id="proof-head">Claims backed by the contest's sources</h2>
+    <div class="proof-row" id="proof-row-a">
+      <p class="proof-label" id="proof-label-a">Chat, answering from the sources</p>
+      <div class="proof-bar">
+        <div class="proof-track"><div class="proof-fill" id="proof-fill-a"></div></div>
+        <p class="proof-num" id="proof-num-a"><span id="proof-count-a">96</span>%</p>
+      </div>
+    </div>
+    <div class="proof-row" id="proof-row-b">
+      <p class="proof-label" id="proof-label-b">Same model, no sources</p>
+      <div class="proof-bar">
+        <div class="proof-track"><div class="proof-fill" id="proof-fill-b"></div></div>
+        <p class="proof-num" id="proof-num-b">39-43%</p>
+      </div>
+    </div>
+    <p id="proof-note">25 questions, 9 contests, judged twice (EVAL.md)</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set(["#proof-fill-a", "#proof-fill-b"], { transformOrigin: "0% 50%" });
+    tl.fromTo("#proof-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 0.05);
+    tl.fromTo("#proof-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.12);
+    tl.fromTo("#proof-row-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.45);
+    // 96% lands on the riser's top
+    tl.fromTo("#proof-fill-a", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "expo.out" }, 0.6);
+    const ca = { n: 0 };
+    tl.fromTo(ca, { n: 0 }, { n: 96, duration: 0.65, ease: "expo.out", onUpdate: () => { document.querySelector("#proof-count-a").textContent = Math.round(ca.n); } }, 0.6);
+    tl.fromTo("#proof-num-a", { scale: 0.85 }, { scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.1);
+    tl.fromTo("#proof-row-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.6);
+    tl.fromTo("#proof-fill-b", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 1.75);
+    tl.fromTo("#proof-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.9);
+    tl.to("#root > *", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.38);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+Know Your Vote CO: share copy
+
+--- X / Bluesky (short) ---
+Amendment 87 on the 2026 Colorado ballot: one question, 194 words, all caps.
+
+We built Know Your Vote CO: your ballot, sourced research for each contest, and how it fits your own answers. Never who to vote for.
+
+In our eval, 96% of the chat's claims were backed by the contest's sources, vs 39-43% for the same model without them.
+
+github.com/alex-mines/know-your-vote
+
+--- LinkedIn (longer) ---
+One question on Colorado's 2026 ballot was 194 words long, in capital letters.
+
+For CSCI 498E/598E at Colorado School of Mines, our team built Know Your Vote CO, a web app that helps Colorado voters understand their own ballot:
+
+- A short survey (23 statements, no right answers) that resolves your districts and then discards your address
+- Your actual federal and statewide contests, each with neutral, sourced research across the political spectrum
+- "How this fits you": where a contest matches or differs from your answers. It never recommends a vote
+- A chat that answers questions about one contest, with citations
+
+We measured the chat: on 25 factual questions about 9 contests, 96% of its claims were supported by the contest's sources, against 39 to 43% for the same model answering without them. Every claim was judged twice. Full method and results are in EVAL.md.
+
+Repo: https://github.com/alex-mines/know-your-vote
+
+--- Alt text for the video ---
+A wall of capital-letter ballot text for Colorado Amendment 87, captioned "One question on your ballot. 194 words." It cuts to the Know Your Vote CO app: a survey statement, the voter's ballot, and the "How this fits you" panel for Amendment 87, then a bar chart showing 96% of chat claims backed by sources against 39-43% without them.

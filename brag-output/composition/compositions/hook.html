@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); font-family: var(--font-display), sans-serif; }
+    #hook-wall-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    #hook-wall { position: absolute; left: 96px; top: 40px; width: 1728px; font-size: 46px; line-height: 1.32; font-weight: 700; color: var(--color-muted); opacity: 0.32; letter-spacing: 0.01em; text-transform: uppercase; }
+    #hook-card { position: absolute; left: 410px; top: 300px; width: 1100px; height: 480px; background: #ffffff; border: 2px solid var(--color-line); border-radius: 24px; box-shadow: 0 30px 80px rgba(28,28,26,0.16); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+    #hook-line1 { font-size: 60px; font-weight: 700; color: var(--color-ink); letter-spacing: -0.02em; }
+    #hook-line2 { font-size: 180px; font-weight: 900; color: var(--color-accent); letter-spacing: -0.04em; line-height: 1; }
+    #hook-flood { position: absolute; inset: 0; background: var(--color-accent); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-wall-wrap" data-layout-ignore>
+      <p id="hook-wall">SHALL STATE TAXES BE INCREASED $2.7 BILLION ANNUALLY, IN ORDER TO INCREASE OR IMPROVE LEVELS OF PUBLIC SERVICES, INCLUDING K-12 PUBLIC SCHOOL EDUCATION, HEALTH CARE, AND EARLY CHILD CARE AND EDUCATION SERVICES, BY AN AMENDMENT TO THE COLORADO CONSTITUTION AND A CHANGE TO THE COLORADO REVISED STATUTES REPEALING EXISTING LAW AND CREATING NEW LAW TO REPLACE THE UNIFORM STATE INCOME TAX RATE WITH A GRADUATED INCOME TAX STRUCTURE, AND, IN CONNECTION THEREWITH, AMENDING THE TAXPAYER’S BILL OF RIGHTS TO ELIMINATE THE CONSTITUTIONAL REQUIREMENT FOR ALL TAXABLE NET INCOME TO BE TAXED AT ONE RATE WITH NO ADDED TAX ON INCOME; ESTABLISHING VARIOUS INCOME TAX RATES BASED ON THE AMOUNT OF TAXABLE INCOME EARNED BY INDIVIDUALS, ESTATES, TRUSTS, AND CORPORATIONS, WHILE MAINTAINING THE CURRENT 4.4% TAX ON INCOME FROM THE SALE OF A PRINCIPAL RESIDENCE, WHICH WILL RESULT IN THE ESTIMATED CHANGE IN INCOME TAXES OWED BY INDIVIDUALS AS IDENTIFIED IN THE FOLLOWING TABLE; AND AUTHORIZING THE STATE TO RETAIN AND SPEND ANY INCREASED REVENUE FROM THE NEW TAX STRUCTURE, AS A VOTER-APPROVED REVENUE CHANGE, TO SUPPLEMENT CURRENT LEVELS OF FUNDING FOR K-12 PUBLIC SCHOOL EDUCATION, HEALTH CARE, AND EARLY CHILD CARE AND EDUCATION PROGRAMS?</p>
+    </div>
+    <div id="hook-card">
+      <p id="hook-line1">One question on your ballot.</p>
+      <p id="hook-line2"><span id="hook-count">194</span> words.</p>
+    </div>
+    <div id="hook-flood" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The real Amendment 87 ballot title drifts up at constant speed
+    tl.fromTo("#hook-wall", { y: 0 }, { y: -360, duration: 3.2, ease: "none" }, 0);
+    // Card lands
+    tl.fromTo("#hook-card", { opacity: 0.6, scale: 0.97, filter: "blur(4px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#hook-line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.12);
+    // 194 words: number counts up as the line lands
+    tl.fromTo("#hook-line2", { opacity: 0, scale: 0.9, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 1.4);
+    const counter = { n: 0 };
+    tl.fromTo(counter, { n: 0 }, { n: 194, duration: 0.8, ease: "expo.out", onUpdate: () => { document.querySelector("#hook-count").textContent = Math.round(counter.n); } }, 1.4);
+    // Colour flood from the number
+    tl.fromTo("#hook-flood", { clipPath: "circle(0px at 960px 600px)" }, { clipPath: "circle(1200px at 960px 600px)", duration: 0.4, ease: "power2.inOut" }, 2.8);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

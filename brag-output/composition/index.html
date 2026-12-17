@@ -1,0 +1,74 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#fafaf7"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#1c1c1a"},
+    {"id":"color-muted","type":"color","label":"Muted text","default":"#5c5c57"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#1f4e8c"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #fafaf7;
+        --color-ink: #1c1c1a;
+        --color-muted: #5c5c57;
+        --color-accent: #1f4e8c;
+        --color-line: #d6d6cf;
+        --color-slot: #f1f1ec;
+        --font-display: "Inter";
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display), sans-serif;
+        color: var(--color-ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1920" data-height="1080">
+      <!-- Scenes, back to back on one lane -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="3.2" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="survey" data-composition-id="survey" data-composition-src="compositions/survey.html" data-start="5.8" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="fit" data-composition-id="fit" data-composition-src="compositions/fit.html" data-start="9.6" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="14.2" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="18.8" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- Sound effects: each first strong transient lands one frame after its picture -->
+      <audio id="sfx-pop-194" class="clip" src="assets/sfx/pop.mp3" data-start="1.323" data-duration="0.5" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-flood" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.75" data-media-start="0.4" data-duration="1.3" data-fade-out="0.5" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-wipe" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.418" data-duration="0.5" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sfx-agree" class="clip" src="assets/sfx/click-soft.mp3" data-start="7.388" data-duration="0.36" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-whip-in" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.268" data-duration="0.5" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sfx-whip-detail" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.068" data-duration="0.5" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="sfx-pop-fit" class="clip" src="assets/sfx/pop.mp3" data-start="12.473" data-duration="0.5" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="13.33" data-media-start="1.5" data-duration="2.4" data-fade-in="0.3" data-fade-out="0.4" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="sfx-pop-96" class="clip" src="assets/sfx/pop.mp3" data-start="15.223" data-duration="0.5" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

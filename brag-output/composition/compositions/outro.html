@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground); font-family: var(--font-display), sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #outro-title { font-size: 150px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: var(--color-ink); }
+    #outro-title em { font-style: normal; color: var(--color-accent); }
+    #outro-tag { margin-top: 36px; font-size: 60px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); }
+    #outro-tag span { display: inline-block; margin: 0 0.14em; }
+    #outro-credit { margin-top: 70px; font-size: 30px; color: var(--color-muted); }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <h1 id="outro-title">Know Your Vote <em>CO</em></h1>
+    <p id="outro-tag"><span id="outro-t1">Neutral.</span><span id="outro-t2">Sourced.</span><span id="outro-t3">Yours.</span></p>
+    <p id="outro-credit">Colorado School of Mines, CSCI 498E/598E</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-title", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    ["#outro-t1", "#outro-t2", "#outro-t3"].forEach((sel, i) => {
+      tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, 0.45 + i * 0.12);
+    });
+    tl.fromTo("#outro-credit", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.6);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
